@@ -57,7 +57,7 @@
 
     --topbar-h: 56px;
     --lib-w: 296px;
-    --editor-w: 500px;
+    --editor-w: 492px;
     --transition: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
@@ -99,7 +99,6 @@
   svg.icon-sm { width: 14px; height: 14px; }
   svg.icon-lg { width: 20px; height: 20px; }
 
-  /* Subtle Scrollbars */
   ::-webkit-scrollbar { width: 7px; height: 7px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
@@ -128,7 +127,7 @@
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   }
 
-  .topbar-left, .topbar-center, .topbar-right {
+  .topbar-left, .topbar-right {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -150,7 +149,7 @@
     height: 32px;
     border-radius: 8px;
     background: linear-gradient(135deg, var(--navy-900) 0%, #1D4E89 100%);
-    color: #fff;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -346,6 +345,7 @@
     border-radius: 99px;
     background: var(--bg-muted);
     color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
   }
 
   /* Mobile Switcher */
@@ -369,7 +369,7 @@
   }
   .mobile-tab.active {
     background: var(--navy-900);
-    color: #fff;
+    color: #FFFFFF;
     border-color: var(--navy-900);
   }
 
@@ -395,7 +395,6 @@
     flex-shrink: 0;
     background: var(--bg-subtle);
     border-right: 1px solid var(--border-light);
-    transition: margin-left 180ms ease;
   }
 
   .workspace.lib-collapsed .pane-library,
@@ -450,7 +449,8 @@
 
   /* ================= LIBRARY PANE ================= */
   .pane-header {
-    padding: 12px 14px;
+    padding: 10px 14px;
+    min-height: 46px;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-light);
     display: flex;
@@ -461,7 +461,7 @@
   }
 
   .pane-title {
-    font-size: 12.5px;
+    font-size: 12.2px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -767,6 +767,33 @@
     gap: 10px;
   }
 
+  .editor-attendance-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .editor-attendance-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-left: 20px;
+  }
+  .editor-attendance-sub select {
+    height: 25px;
+    padding: 0 7px;
+    font-size: 11.5px;
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    background: var(--bg-surface);
+    outline: none;
+  }
+
   /* Form Controls */
   .field-grid {
     display: grid;
@@ -849,7 +876,7 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    border: 2px solid #fff;
+    border: 2px solid #FFFFFF;
     box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
   }
 
@@ -875,7 +902,56 @@
   .blocks-container {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 0;
+  }
+
+  .block-insert-gap {
+    position: relative;
+    height: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: height var(--transition);
+  }
+  .block-insert-gap::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 1.5px;
+    background: var(--navy-700);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+  .block-insert-gap button {
+    position: relative;
+    z-index: 1;
+    height: 20px;
+    padding: 0 9px;
+    border-radius: 99px;
+    border: 1px solid var(--navy-700);
+    background: var(--bg-surface);
+    color: var(--navy-900);
+    font-size: 10.5px;
+    font-weight: 700;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity var(--transition), transform var(--transition), background var(--transition), color var(--transition);
+    pointer-events: none;
+  }
+  .block-insert-gap:hover,
+  .block-insert-gap:focus-within { height: 24px; }
+  .block-insert-gap:hover::before,
+  .block-insert-gap:focus-within::before { opacity: 0.4; }
+  .block-insert-gap:hover button,
+  .block-insert-gap:focus-within button {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+  .block-insert-gap button:hover {
+    background: var(--navy-900);
+    color: #FFFFFF;
   }
 
   .block-card {
@@ -892,6 +968,11 @@
   .block-card.drag-over-bottom { box-shadow: 0 3px 0 0 #2563EB, var(--shadow-xs); }
   .block-card.collapsed .block-body { display: none; }
   .block-card.collapsed .block-head { border-bottom-color: transparent; }
+  .block-card.flash-focus { animation: blockFlash 950ms ease; }
+  @keyframes blockFlash {
+    0% { box-shadow: 0 0 0 3px var(--ed-a, #2563EB), var(--shadow-md); border-color: var(--ed-a, #2563EB); }
+    100% { box-shadow: var(--shadow-xs); border-color: var(--border-light); }
+  }
 
   .block-head {
     display: flex;
@@ -1071,7 +1152,7 @@
   .pill-opt.selected {
     border-color: var(--navy-900);
     background: var(--navy-900);
-    color: #fff;
+    color: #FFFFFF;
   }
   .pill-opt .color-chip {
     width: 10px;
@@ -1099,7 +1180,7 @@
   .icon-pick-btn.selected {
     border-color: var(--navy-900);
     background: var(--navy-900);
-    color: #fff;
+    color: #FFFFFF;
   }
 
   /* Dynamic Table Editor */
@@ -1186,6 +1267,10 @@
     padding: 10px;
     overflow: hidden;
   }
+  .logo-preview-box.dragover {
+    border: 1.5px dashed var(--navy-700);
+    background-color: #EFF4FB;
+  }
   .logo-preview-box img {
     max-width: 100%;
     max-height: 100%;
@@ -1238,19 +1323,20 @@
     cursor: pointer;
     user-select: none;
   }
-  .check-line input { accent-color: var(--navy-900); width: 14px; height: 14px; cursor: pointer; }
+  .check-line input { accent-color: var(--navy-900); width: 14px; height: 14px; cursor: pointer; margin: 0; }
 
   /* ================= PREVIEW PANE ================= */
   .preview-toolbar {
-    height: 44px;
-    background: rgba(255, 255, 255, 0.88);
+    min-height: 46px;
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border-default);
-    padding: 0 14px;
+    padding: 6px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 6px 10px;
     flex-shrink: 0;
     z-index: 5;
   }
@@ -1258,7 +1344,9 @@
   .preview-toolbar-group {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
+    min-width: 0;
   }
 
   .theme-pill {
@@ -1269,11 +1357,63 @@
     border-radius: 99px;
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
-    font-size: 11.5px;
+    font-size: 11.4px;
     font-weight: 600;
     color: var(--text-secondary);
     white-space: nowrap;
   }
+
+  .attendance-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 7px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    font-size: 11.2px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .attendance-ctrl label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .attendance-ctrl input[type="checkbox"] {
+    width: 13.5px;
+    height: 13.5px;
+    margin: 0;
+    accent-color: var(--navy-900);
+    cursor: pointer;
+  }
+  .attendance-ctrl select {
+    height: 21px;
+    padding: 0 4px;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    background: var(--bg-subtle);
+    font-size: 10.9px;
+    font-weight: 650;
+    color: var(--text-primary);
+    outline: none;
+    cursor: pointer;
+  }
+  .attendance-ctrl select:disabled,
+  .attendance-ctrl input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .attendance-ctrl .ctrl-sep {
+    width: 1px;
+    height: 14px;
+    background: var(--border-light);
+  }
+  .attendance-ctrl.is-disabled { opacity: 0.55; }
 
   .segmented {
     display: inline-flex;
@@ -1299,9 +1439,9 @@
   }
 
   .zoom-readout {
-    min-width: 44px;
+    min-width: 42px;
     text-align: center;
-    font-size: 11.5px;
+    font-size: 11.4px;
     font-weight: 650;
     font-family: var(--font-mono);
     color: var(--text-secondary);
@@ -1311,8 +1451,7 @@
     flex: 1;
     overflow: auto;
     padding: 26px 24px 48px;
-    background:
-      radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.065) 1px, transparent 0);
+    background: radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.065) 1px, transparent 0);
     background-size: 20px 20px;
     background-color: var(--bg-desk);
     display: flex;
@@ -1364,6 +1503,8 @@
   .circular-sheet.density-compact .doc-hero { padding: 18px 34px 16px; }
   .circular-sheet.density-compact .doc-title { font-size: 21px; }
   .circular-sheet.density-compact .doc-body { padding: 18px 34px 20px; gap: 13px; }
+  .circular-sheet.density-compact .doc-ack-box { margin: 0 34px 12px; padding: 10px 14px 11px; }
+  .circular-sheet.density-compact .doc-attendance { padding: 4px 34px 18px; }
   .circular-sheet.density-compact .doc-footer { padding: 11px 34px; }
   .circular-sheet.density-compact .doc-table th,
   .circular-sheet.density-compact .doc-table td { padding: 6px 8px; font-size: 11.2px; }
@@ -1385,7 +1526,7 @@
   }
   .page-guide-line span {
     background: #475569;
-    color: #fff;
+    color: #FFFFFF;
     font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -1570,10 +1711,7 @@
     gap: 19px;
   }
 
-  .doc-section {
-    position: relative;
-  }
-
+  .doc-section { position: relative; }
   .doc-avoid-break {
     break-inside: avoid;
     page-break-inside: avoid;
@@ -1721,11 +1859,7 @@
   .doc-alert-text { margin: 0; font-size: 12.2px; line-height: 1.5; white-space: pre-line; color: #1E293B; }
 
   /* Block: Consequences */
-  .doc-conseq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
+  .doc-conseq-list { display: flex; flex-direction: column; gap: 8px; }
   .doc-conseq-item {
     display: grid;
     grid-template-columns: 146px 1fr;
@@ -1834,15 +1968,8 @@
     line-height: 1.15;
   }
 
-  .doc-flow-v {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .doc-flow-v-step {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+  .doc-flow-v { display: flex; flex-direction: column; align-items: stretch; }
+  .doc-flow-v-step { break-inside: avoid; page-break-inside: avoid; }
   .doc-flow-v-node {
     display: flex;
     align-items: flex-start;
@@ -2015,10 +2142,7 @@
   }
 
   /* Block: Image */
-  .doc-figure {
-    margin: 0;
-    text-align: center;
-  }
+  .doc-figure { margin: 0; text-align: center; }
   .doc-figure img {
     display: block;
     margin: 0 auto;
@@ -2102,10 +2226,7 @@
   .doc-check-box.checked { background: var(--brand-primary); }
 
   /* Block: KPIs */
-  .doc-kpi-grid {
-    display: grid;
-    gap: 10px;
-  }
+  .doc-kpi-grid { display: grid; gap: 10px; }
   .doc-kpi-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .doc-kpi-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .doc-kpi-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -2167,6 +2288,267 @@
     height: 100%;
     border-radius: 99px;
     background: var(--brand-primary);
+  }
+
+  /* Interactive Preview Block Highlight (Screen Only) */
+  .preview-block-slot {
+    position: relative;
+    border-radius: 8px;
+    transition: outline-color 120ms ease;
+    outline: 1.5px dashed transparent;
+    outline-offset: 5px;
+    cursor: pointer;
+  }
+  .preview-block-slot:hover,
+  .preview-block-slot.is-linked {
+    outline-color: var(--brand-accent);
+  }
+  .preview-block-slot::after {
+    content: "Editar seção";
+    position: absolute;
+    top: -12px;
+    right: 2px;
+    background: var(--brand-secondary);
+    color: var(--brand-on-secondary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 99px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+    z-index: 4;
+  }
+  .preview-block-slot:hover::after { opacity: 0.92; }
+
+  /* Optional Acknowledgment / Signature Strip */
+  .doc-ack-box {
+    margin: 2px 40px 16px;
+    padding: 12px 16px 14px;
+    border: 1px solid var(--brand-primary-22);
+    border-left: 3.5px solid var(--brand-primary);
+    border-radius: 8px;
+    background: #FAFBFD;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .doc-ack-title {
+    font-size: 9.8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--brand-secondary);
+    margin-bottom: 3px;
+  }
+  .doc-ack-note {
+    font-size: 10.6px;
+    color: #475569;
+    margin: 0 0 18px;
+  }
+  .doc-ack-lines {
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr 1.3fr;
+    gap: 18px;
+  }
+  .doc-ack-line {
+    border-top: 1px solid #94A3B8;
+    padding-top: 4px;
+    font-size: 9.4px;
+    font-weight: 600;
+    color: #64748B;
+    text-align: center;
+  }
+
+  /* Printable Attendance List (Lista de Presença) */
+  .doc-attendance-break-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0 14px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748B;
+  }
+  .doc-attendance-break-note::before,
+  .doc-attendance-break-note::after {
+    content: "";
+    flex: 1;
+    border-top: 1.5px dashed #94A3B8;
+  }
+
+  .doc-attendance {
+    padding: 6px 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .doc-attendance-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .doc-attendance-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--brand-primary);
+  }
+  .doc-attendance-title {
+    margin: 0;
+    font-size: 14.8px;
+    font-weight: 800;
+    color: var(--brand-secondary);
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .doc-attendance-title::before {
+    content: "";
+    width: 4px;
+    height: 16px;
+    border-radius: 2px;
+    background: var(--brand-accent);
+    flex-shrink: 0;
+  }
+  .doc-attendance-ref {
+    font-family: var(--font-mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    background: var(--brand-primary-06);
+    border: 1px solid var(--brand-primary-22);
+    padding: 3px 9px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .doc-attendance-subject {
+    margin: 0;
+    font-size: 11.4px;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.32;
+  }
+  .doc-attendance-decl {
+    margin: 0;
+    font-size: 10.6px;
+    color: #475569;
+    line-height: 1.38;
+  }
+  .doc-attendance-session {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr 1fr;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: var(--brand-primary-06);
+    border: 1px solid var(--brand-primary-22);
+    margin-top: 2px;
+    font-size: 10.3px;
+    color: #334155;
+  }
+  .doc-session-field {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    min-width: 0;
+  }
+  .doc-session-field span.lbl {
+    font-weight: 750;
+    color: var(--brand-secondary);
+    white-space: nowrap;
+  }
+  .doc-session-field span.blank {
+    flex: 1;
+    border-bottom: 1px solid #64748B;
+    height: 13px;
+    min-width: 30px;
+  }
+
+  .doc-attendance-table-wrap {
+    border: 1px solid var(--brand-primary-22);
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .doc-attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-variant-numeric: tabular-nums;
+  }
+  .doc-attendance-table thead { display: table-header-group; }
+  .doc-attendance-table th {
+    background: var(--brand-primary);
+    color: var(--brand-on-primary);
+    font-size: 10.1px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    text-align: left;
+    padding: 7.5px 7px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .doc-attendance-table th.col-num { text-align: center; padding: 7.5px 3px; }
+  .doc-attendance-table th:last-child { border-right: none; }
+  .doc-attendance-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .doc-attendance-table td {
+    height: 31px;
+    padding: 4px 7px;
+    border-top: 1px solid #CBD5E1;
+    border-right: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    vertical-align: middle;
+  }
+  .doc-attendance-table.dense td { height: 26px; }
+  .doc-attendance-table td:last-child { border-right: none; }
+  .doc-attendance-table tbody tr:nth-child(even) td { background: var(--brand-primary-06); }
+  .doc-attendance-table td.col-num {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 9.6px;
+    font-weight: 700;
+    color: #64748B;
+    padding: 4px 2px;
+  }
+
+  .doc-attendance-signoff {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 18px;
+    font-size: 10.2px;
+    color: #475569;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .doc-attendance-total {
+    font-weight: 650;
+    color: var(--brand-secondary);
+    white-space: nowrap;
+  }
+  .doc-attendance-instr-line {
+    width: 270px;
+    border-top: 1px solid #64748B;
+    padding-top: 4px;
+    text-align: center;
+    font-size: 9.6px;
+    font-weight: 600;
+    color: #475569;
   }
 
   /* Document Footer */
@@ -2322,7 +2704,7 @@
   .picker-tile:hover .picker-tile-icon {
     background: var(--navy-900);
     border-color: var(--navy-900);
-    color: #fff;
+    color: #FFFFFF;
   }
   .picker-tile-name { font-size: 12.6px; font-weight: 700; color: var(--text-primary); }
   .picker-tile-desc { font-size: 11px; color: var(--text-muted); line-height: 1.32; }
@@ -2452,7 +2834,7 @@
     padding: 2px;
     border: 1px solid var(--border-default);
     border-radius: 7px;
-    background: #fff;
+    background: #FFFFFF;
     cursor: pointer;
     flex-shrink: 0;
   }
@@ -2473,7 +2855,7 @@
   }
   .mini-theme-body {
     padding: 10px 14px;
-    background: #fff;
+    background: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2582,7 +2964,7 @@
   .toast {
     pointer-events: auto;
     background: var(--navy-900);
-    color: #fff;
+    color: #FFFFFF;
     padding: 10px 14px;
     border-radius: 9px;
     font-size: 12.5px;
@@ -2679,8 +3061,9 @@
     }
 
     .circular-sheet {
+      display: block !important;
       width: 100% !important;
-      min-height: 277mm !important;
+      min-height: 0 !important;
       box-shadow: none !important;
       border-radius: 0 !important;
       overflow: visible !important;
@@ -2688,11 +3071,24 @@
       print-color-adjust: exact !important;
     }
 
-    .doc-logos-bar { padding: 10px 22px 10px !important; }
+    .doc-logos-bar { padding: 10px 22px !important; }
     .doc-hero { padding: 18px 22px 16px !important; break-inside: avoid; page-break-inside: avoid; }
     .doc-meta-strip { padding: 9px 22px !important; break-inside: avoid; page-break-inside: avoid; }
-    .doc-body { padding: 16px 22px 18px !important; gap: 14px !important; }
-    .doc-footer { padding: 10px 22px !important; break-inside: avoid; page-break-inside: avoid; }
+    .doc-body { display: block !important; padding: 16px 22px 14px !important; }
+    .doc-body > .preview-block-slot + .preview-block-slot,
+    .doc-body > .doc-section + .doc-section { margin-top: 14px !important; }
+    .doc-ack-box { margin: 2px 22px 12px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+    .doc-attendance { display: block !important; padding: 10px 22px 14px !important; }
+    .doc-attendance.page-break { break-before: page !important; page-break-before: always !important; padding-top: 6px !important; }
+    .doc-attendance-break-note { display: none !important; }
+    .doc-attendance-head { margin-bottom: 10px !important; break-inside: avoid !important; page-break-inside: avoid !important; break-after: avoid !important; page-break-after: avoid !important; }
+    .doc-attendance-table thead { display: table-header-group !important; }
+    .doc-attendance-table-wrap { overflow: visible !important; }
+    .doc-attendance-table tr,
+    .doc-attendance-signoff { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .preview-block-slot { outline: none !important; cursor: default !important; }
+    .preview-block-slot::after { display: none !important; }
+    .doc-footer { margin-top: 14px !important; padding: 10px 22px !important; break-inside: avoid; page-break-inside: avoid; }
 
     .doc-h2, .doc-h3 { break-after: avoid !important; page-break-after: avoid !important; }
     .doc-avoid-break,
@@ -2862,19 +3258,38 @@
           <span class="theme-pill" id="previewPageCount" style="font-weight:500;">1 pág. A4</span>
         </div>
         <div class="preview-toolbar-group">
+          <div class="attendance-ctrl" id="attendanceCtrl" title="Opções da lista de presença para impressão">
+            <label>
+              <input type="checkbox" id="chkShowAttendance" checked>
+              <span>Lista de presença</span>
+            </label>
+            <select id="selAttendanceRows" aria-label="Quantidade de linhas na lista de presença" title="Quantidade de linhas para assinatura">
+              <option value="5">5 linhas</option>
+              <option value="10">10 linhas</option>
+              <option value="15" selected>15 linhas</option>
+              <option value="20">20 linhas</option>
+              <option value="25">25 linhas</option>
+              <option value="30">30 linhas</option>
+            </select>
+            <span class="ctrl-sep"></span>
+            <label title="Iniciar a lista de presença em uma nova folha A4 ao imprimir">
+              <input type="checkbox" id="chkAttendanceBreak" checked>
+              <span>Nova pág.</span>
+            </label>
+          </div>
           <div class="segmented" id="densityControl" title="Espaçamento do documento">
             <button data-density="normal" class="active">Padrão</button>
             <button data-density="compact">Compacto</button>
           </div>
-          <button class="icon-btn sm bordered" id="btnZoomOut" title="Diminuir zoom">
+          <button class="icon-btn sm bordered" id="btnZoomOut" title="Diminuir zoom" aria-label="Diminuir zoom">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <span class="zoom-readout" id="zoomReadout">80%</span>
-          <button class="icon-btn sm bordered" id="btnZoomIn" title="Aumentar zoom">
+          <button class="icon-btn sm bordered" id="btnZoomIn" title="Aumentar zoom" aria-label="Aumentar zoom">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <button class="btn btn-xs btn-soft" id="btnZoomFit" title="Ajustar página à largura">Ajustar</button>
-          <button class="icon-btn sm bordered" id="btnFullscreenPreview" title="Expandir ou restaurar pré-visualização">
+          <button class="icon-btn sm bordered" id="btnFullscreenPreview" title="Expandir ou restaurar pré-visualização" aria-label="Expandir ou restaurar pré-visualização">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
           </button>
         </div>
@@ -3013,7 +3428,7 @@
       </div>
 
       <div class="field">
-        <label>Logo institucional <small>PNG, JPG ou SVG • Salva automaticamente no LocalStorage</small></label>
+        <label>Logo institucional <small>PNG, JPG ou SVG • Arraste aqui ou selecione • Salva no LocalStorage</small></label>
         <div class="logo-preview-box" id="cfgLogoPreview"></div>
         <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
           <label class="btn btn-soft btn-sm" style="cursor:pointer;">
@@ -3028,7 +3443,7 @@
 
       <label class="check-line">
         <input type="checkbox" id="cfgApplyToAll">
-        Atualizar também empresa principal e área responsável nas circulares já existentes
+        Atualizar também empresa principal, área e responsável nas circulares já existentes
       </label>
     </div>
     <div class="modal-footer">
@@ -3208,6 +3623,9 @@
   'use strict';
 
   const STORAGE_KEY = 'circularStudio_v1';
+  const LAYOUT_KEY = 'circularStudio_layout_v1';
+  const VIEWER_LAYOUT_KEY = 'circularStudio_viewer_layout_v1';
+  const VALID_ATTENDANCE_ROWS = [5, 10, 15, 20, 25, 30];
   const PAGE_W = 794;
   const PAGE_H = 1123;
 
@@ -3497,7 +3915,6 @@
     image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><polyline points="21 16 15.5 10.5 7 19"/>',
     list: '<line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
     kpis: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
-    // Card decoration icons
     info: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
     check: '<circle cx="12" cy="12" r="9"/><polyline points="9 12 11.2 14.2 15.5 9.8"/>',
     target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
@@ -3853,15 +4270,17 @@
         area: c.area,
         responsible: c.responsible,
         density: c.density || 'normal',
+        showSignature: !!c.showSignature,
+        showAttendance: c.showAttendance !== false,
+        attendanceRows: VALID_ATTENDANCE_ROWS.includes(Number(c.attendanceRows)) ? Number(c.attendanceRows) : 15,
+        attendancePageBreak: c.attendancePageBreak !== false,
         blocks: c.blocks
       })
     };
   }
 
-  function getSeedCirculars() {
-    const settings = getDefaultSettings();
-
-    const gmBlocksV1 = [
+  function getSeedGmV1Blocks() {
+    return [
       {
         id: uid('blk'), type: 'text', collapsed: false,
         title: '1. Objetivo e Abrangência',
@@ -3879,6 +4298,10 @@
         ]
       }
     ];
+  }
+
+  function getSeedCirculars() {
+    const settings = getDefaultSettings();
 
     const gmCircular = {
       id: 'circ_gm_01',
@@ -3893,6 +4316,10 @@
       area: settings.area,
       responsible: settings.responsible,
       density: 'normal',
+      showSignature: false,
+      showAttendance: true,
+      attendanceRows: 15,
+      attendancePageBreak: true,
       createdAt: '2026-04-18T11:20:00.000Z',
       updatedAt: '2026-05-04T14:35:00.000Z',
       blocks: [
@@ -3981,7 +4408,7 @@
     v1Base.version = '1.0';
     v1Base.publishDate = '2026-04-18';
     v1Base.effectiveDate = '2026-04-20';
-    v1Base.blocks = gmBlocksV1;
+    v1Base.blocks = getSeedGmV1Blocks();
     gmCircular.versions = [
       snapshotOf(v1Base, '1.0', 'Publicação inicial da política de alçadas', '2026-04-18T11:20:00.000Z'),
       snapshotOf(gmCircular, '2.0', 'Ampliação das faixas de desconto, inclusão de fluxo visual e metas do ciclo', '2026-05-04T14:35:00.000Z')
@@ -4000,6 +4427,10 @@
       area: settings.area,
       responsible: settings.responsible,
       density: 'normal',
+      showSignature: false,
+      showAttendance: true,
+      attendanceRows: 15,
+      attendancePageBreak: true,
       createdAt: '2026-05-02T09:10:00.000Z',
       updatedAt: '2026-05-02T09:10:00.000Z',
       blocks: [
@@ -4065,6 +4496,10 @@
       area: settings.area,
       responsible: settings.responsible,
       density: 'normal',
+      showSignature: false,
+      showAttendance: true,
+      attendanceRows: 15,
+      attendancePageBreak: true,
       createdAt: '2026-04-28T16:00:00.000Z',
       updatedAt: '2026-04-28T16:00:00.000Z',
       blocks: [
@@ -4122,6 +4557,26 @@
     };
   }
 
+  // ================= LAYOUT & ATTENDANCE PREFS =================
+  function loadLayoutPrefs() {
+    try {
+      const viewer = JSON.parse(localStorage.getItem(VIEWER_LAYOUT_KEY) || '{}') || {};
+      const studio = JSON.parse(localStorage.getItem(LAYOUT_KEY) || '{}') || {};
+      return Object.assign({}, viewer, studio);
+    } catch {
+      return {};
+    }
+  }
+
+  function saveLayoutPrefs(patch) {
+    try {
+      const current = JSON.parse(localStorage.getItem(LAYOUT_KEY) || '{}') || {};
+      localStorage.setItem(LAYOUT_KEY, JSON.stringify(Object.assign(current, patch)));
+    } catch {}
+  }
+
+  const savedLayout = loadLayoutPrefs();
+
   // ================= STATE & PERSISTENCE =================
   let state = loadState();
   const ui = {
@@ -4136,7 +4591,12 @@
     selectedVersionId: null,
     pendingConfirm: null,
     saveTimer: null,
-    dragBlockId: null
+    dragBlockId: null,
+    defaultShowAttendance: savedLayout.showAttendance !== false,
+    defaultAttendanceRows: VALID_ATTENDANCE_ROWS.includes(Number(savedLayout.attendanceRows))
+      ? Number(savedLayout.attendanceRows)
+      : 15,
+    defaultAttendancePageBreak: savedLayout.attendancePageBreak !== false
   };
 
   function loadState() {
@@ -4153,6 +4613,27 @@
       if (!Array.isArray(parsed.templates) || parsed.templates.length === 0) {
         parsed.templates = getBuiltinTemplates();
       }
+      // Guarantee version fields & history exist even if loaded from the simplified viewer seed
+      parsed.circulars.forEach(c => {
+        if (!c.version) {
+          c.version = c.id === 'circ_gm_01' ? '2.0' : '1.0';
+        }
+        if (!Array.isArray(c.versions) || c.versions.length === 0) {
+          if (c.id === 'circ_gm_01' && c.version === '2.0') {
+            const v1Base = clone(c);
+            v1Base.version = '1.0';
+            v1Base.publishDate = '2026-04-18';
+            v1Base.effectiveDate = '2026-04-20';
+            v1Base.blocks = getSeedGmV1Blocks();
+            c.versions = [
+              snapshotOf(v1Base, '1.0', 'Publicação inicial da política de alçadas', c.createdAt || '2026-04-18T11:20:00.000Z'),
+              snapshotOf(c, '2.0', 'Ampliação das faixas de desconto, inclusão de fluxo visual e metas do ciclo', c.updatedAt || new Date().toISOString())
+            ];
+          } else {
+            c.versions = [snapshotOf(c, c.version, 'Versão registrada', c.updatedAt || c.createdAt || new Date().toISOString())];
+          }
+        }
+      });
       if (!parsed.circulars.some(c => c.id === parsed.activeCircularId)) {
         parsed.activeCircularId = parsed.circulars[0]?.id || null;
       }
@@ -4160,6 +4641,20 @@
     } catch {
       return createInitialState();
     }
+  }
+
+  function getAttendanceConfig(docData) {
+    return {
+      enabled: docData && typeof docData.showAttendance === 'boolean'
+        ? docData.showAttendance
+        : ui.defaultShowAttendance,
+      rows: docData && VALID_ATTENDANCE_ROWS.includes(Number(docData.attendanceRows))
+        ? Number(docData.attendanceRows)
+        : ui.defaultAttendanceRows,
+      pageBreak: docData && typeof docData.attendancePageBreak === 'boolean'
+        ? docData.attendancePageBreak
+        : ui.defaultAttendancePageBreak
+    };
   }
 
   function setSaveStatus(statusText, saving = false) {
@@ -4178,7 +4673,7 @@
       const mm = String(now.getMinutes()).padStart(2, '0');
       setSaveStatus(`Salvo às ${hh}:${mm}`, false);
       return true;
-    } catch (err) {
+    } catch {
       setSaveStatus('Limite de espaço atingido', true);
       if (!silent) {
         toast('Espaço do LocalStorage cheio. Remova imagens pesadas ou exporte um backup JSON.', 'error', 5200);
@@ -4309,18 +4804,15 @@
           ${total > 0 ? '<button class="btn btn-sm" id="btnResetFiltersInline">Limpar filtros</button>' : ''}
         </div>
       `;
-      const btnReset = document.getElementById('btnResetFiltersInline');
-      if (btnReset) {
-        btnReset.addEventListener('click', () => {
-          ui.search = '';
-          ui.filterPortfolio = '';
-          ui.filterCompany = '';
-          document.getElementById('searchInput').value = '';
-          document.getElementById('btnClearSearch').classList.remove('visible');
-          renderFilterOptions();
-          renderLibrary();
-        });
-      }
+      document.getElementById('btnResetFiltersInline')?.addEventListener('click', () => {
+        ui.search = '';
+        ui.filterPortfolio = '';
+        ui.filterCompany = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('btnClearSearch').classList.remove('visible');
+        renderFilterOptions();
+        renderLibrary();
+      });
       return;
     }
 
@@ -4386,6 +4878,126 @@
     if (dates) dates.innerHTML = `<div>Criada: ${formatDateBR(c.createdAt)}</div><div>Atualiz.: ${formatDateTimeBR(c.updatedAt)}</div>`;
   }
 
+  // ================= ATTENDANCE LIST SYNC & RENDER =================
+  function syncAttendanceControls() {
+    const c = getActiveCircular();
+    const hasDoc = !!c;
+    const att = getAttendanceConfig(c);
+
+    // Preview toolbar controls
+    const ctrl = document.getElementById('attendanceCtrl');
+    const chkShow = document.getElementById('chkShowAttendance');
+    const selRows = document.getElementById('selAttendanceRows');
+    const chkBreak = document.getElementById('chkAttendanceBreak');
+    if (chkShow) { chkShow.checked = att.enabled; chkShow.disabled = !hasDoc; }
+    if (selRows) { selRows.value = String(att.rows); selRows.disabled = !hasDoc || !att.enabled; }
+    if (chkBreak) { chkBreak.checked = att.pageBreak; chkBreak.disabled = !hasDoc || !att.enabled; }
+    if (ctrl) ctrl.classList.toggle('is-disabled', !hasDoc);
+
+    // Mirror controls inside the editor Dados Gerais card
+    const edChk = document.getElementById('edShowAttendance');
+    const edSub = document.getElementById('edAttendanceSub');
+    const edRows = document.getElementById('edAttendanceRows');
+    const edBreak = document.getElementById('edAttendanceBreak');
+    if (edChk) edChk.checked = att.enabled;
+    if (edSub) edSub.style.display = att.enabled ? 'flex' : 'none';
+    if (edRows) edRows.value = String(att.rows);
+    if (edBreak) edBreak.checked = att.pageBreak;
+  }
+
+  function updateAttendanceSetting(patch) {
+    const c = getActiveCircular();
+    if (!c) return;
+    const prefPatch = {};
+    if (typeof patch.enabled === 'boolean') {
+      c.showAttendance = patch.enabled;
+      ui.defaultShowAttendance = patch.enabled;
+      prefPatch.showAttendance = patch.enabled;
+    }
+    if (patch.rows !== undefined && VALID_ATTENDANCE_ROWS.includes(Number(patch.rows))) {
+      const r = Number(patch.rows);
+      c.attendanceRows = r;
+      ui.defaultAttendanceRows = r;
+      prefPatch.attendanceRows = r;
+    }
+    if (typeof patch.pageBreak === 'boolean') {
+      c.attendancePageBreak = patch.pageBreak;
+      ui.defaultAttendancePageBreak = patch.pageBreak;
+      prefPatch.attendancePageBreak = patch.pageBreak;
+    }
+    saveLayoutPrefs(prefPatch);
+    touchCircular(c);
+    syncAttendanceControls();
+    renderPreview();
+    updateActiveLibraryCardQuick();
+  }
+
+  function renderAttendanceSheet(docData, portfolio, showBreakHint = true) {
+    const att = getAttendanceConfig(docData);
+    if (!att.enabled) return '';
+    const count = Math.max(5, Math.min(30, att.rows));
+    const denseClass = count >= 25 ? 'dense' : '';
+    let rowsHtml = '';
+    for (let i = 1; i <= count; i++) {
+      const num = String(i).padStart(2, '0');
+      rowsHtml += `
+        <tr>
+          <td class="col-num">${num}</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+      `;
+    }
+    return `
+      <section class="doc-attendance ${att.pageBreak ? 'page-break' : ''}" ${showBreakHint ? 'id="docAttendance"' : ''} aria-label="Lista de Presença para Impressão">
+        ${showBreakHint && att.pageBreak ? '<div class="doc-attendance-break-note">Quebra de página — Lista de presença inicia em nova folha A4</div>' : ''}
+        <div class="doc-attendance-head">
+          <div class="doc-attendance-title-row">
+            <h2 class="doc-attendance-title">Lista de Presença</h2>
+            <span class="doc-attendance-ref">${esc(docData.code || 'Circular Operacional')} • ${esc(portfolio.name)}</span>
+          </div>
+          <p class="doc-attendance-subject">${esc(docData.title || 'Circular Operacional')}</p>
+          <p class="doc-attendance-decl">Declaro ter recebido, lido e compreendido integralmente as orientações descritas nesta circular operacional (Versão ${esc(docData.version || '1.0')}).</p>
+          <div class="doc-attendance-session">
+            <div class="doc-session-field"><span class="lbl">Data:</span><span class="blank"></span></div>
+            <div class="doc-session-field"><span class="lbl">Instrutor / Responsável:</span><span class="blank"></span></div>
+            <div class="doc-session-field"><span class="lbl">Turma / Sala:</span><span class="blank"></span></div>
+          </div>
+        </div>
+        <div class="doc-attendance-table-wrap">
+          <table class="doc-attendance-table ${denseClass}">
+            <colgroup>
+              <col style="width:4.5%;">
+              <col style="width:31%;">
+              <col style="width:17.5%;">
+              <col style="width:13%;">
+              <col style="width:10%;">
+              <col style="width:24%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th class="col-num">Nº</th>
+                <th>Nome Completo</th>
+                <th>CPF</th>
+                <th>Matrícula (US)</th>
+                <th>Turno</th>
+                <th>Assinatura</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="doc-attendance-signoff">
+          <span class="doc-attendance-total">Total de presentes: ________</span>
+          <span class="doc-attendance-instr-line">Assinatura do Instrutor / Supervisor</span>
+        </div>
+      </section>
+    `;
+  }
+
   // ================= A4 DOCUMENT PREVIEW RENDERING =================
   function applyThemeVars(sheetEl, portfolio) {
     const primary = normalizeHex(portfolio.primary, '#003B71');
@@ -4422,7 +5034,11 @@
       bg: hexToRgba(bar, 0.08),
       border: hexToRgba(bar, 0.26),
       ink: contrastInk(bar),
-      title: block.color === 'yellow' ? '#78350F' : (block.color === 'accent' && contrastInk(bar) === '#0F172A' ? normalizeHex(portfolio.secondary, '#0F172A') : bar)
+      title: block.color === 'yellow'
+        ? '#78350F'
+        : (block.color === 'accent' && contrastInk(bar) === '#0F172A'
+          ? normalizeHex(portfolio.secondary, '#0F172A')
+          : bar)
     };
   }
 
@@ -4525,8 +5141,7 @@
 
       case 'flowchart': {
         const steps = Array.isArray(b.steps) ? b.steps : [];
-        const isVert = b.orientation === 'vertical';
-        if (isVert) {
+        if (b.orientation === 'vertical') {
           return `
             <section class="doc-section">
               ${b.title ? `<h2 class="doc-h2">${esc(b.title)}</h2>` : ''}
@@ -4721,6 +5336,7 @@
 
   function renderCircularIntoElement(sheetEl, docData, showGuides = true) {
     if (!docData) {
+      sheetEl.classList.remove('density-compact');
       sheetEl.innerHTML = `
         <div class="doc-body" style="justify-content:center;">
           <div class="doc-empty-body">
@@ -4747,8 +5363,23 @@
 
     const blocks = Array.isArray(docData.blocks) ? docData.blocks : [];
     const bodyHtml = blocks.length > 0
-      ? blocks.map(b => renderBlockPreview(b, portfolio)).join('')
+      ? blocks.map(b => {
+          const inner = renderBlockPreview(b, portfolio);
+          return showGuides ? `<div class="preview-block-slot" data-preview-block-id="${esc(b.id)}">${inner}</div>` : inner;
+        }).join('')
       : `<div class="doc-empty-body"><strong>Corpo da circular vazio</strong>Adicione blocos dinâmicos no editor para montar este comunicado.</div>`;
+
+    const ackHtml = docData.showSignature ? `
+      <section class="doc-ack-box">
+        <div class="doc-ack-title">Registro de Ciência e Alinhamento Operacional</div>
+        <p class="doc-ack-note">Declaro ter recebido, lido e compreendido integralmente as diretrizes descritas nesta circular (${esc(docData.code || 'Documento Interno')} — Versão ${esc(docData.version || '1.0')}).</p>
+        <div class="doc-ack-lines">
+          <div class="doc-ack-line">Nome Completo / Matrícula</div>
+          <div class="doc-ack-line">Data (___/___/______)</div>
+          <div class="doc-ack-line">Assinatura do Colaborador</div>
+        </div>
+      </section>
+    ` : '';
 
     sheetEl.innerHTML = `
       ${showGuides ? '<div class="page-guide-layer" id="pageGuideLayer"></div>' : ''}
@@ -4791,6 +5422,8 @@
         </div>
       </header>
       <div class="doc-body">${bodyHtml}</div>
+      ${ackHtml}
+      ${renderAttendanceSheet(docData, portfolio, showGuides)}
       <footer class="doc-footer">
         <div class="doc-footer-left">
           <span class="doc-footer-strong">${esc(docData.company || settings.company || '')} • Carteira ${esc(portfolio.name)}</span>
@@ -4811,16 +5444,37 @@
     const badge = document.getElementById('previewPageCount');
     if (!sheet || !scaler) return;
 
+    const c = getActiveCircular();
     const rawH = Math.max(PAGE_H, sheet.scrollHeight);
-    const pages = Math.max(1, Math.ceil((rawH - 6) / PAGE_H));
-    if (badge) badge.textContent = `${pages} ${pages === 1 ? 'pág.' : 'págs.'} A4`;
 
-    if (guideLayer) {
+    if (c) {
+      const att = getAttendanceConfig(c);
+      const attEl = att.enabled && att.pageBreak ? document.getElementById('docAttendance') : null;
+      let pages = Math.max(1, Math.ceil((rawH - 6) / PAGE_H));
       let html = '';
-      for (let i = 1; i < pages; i++) {
-        html += `<div class="page-guide-line" style="top:${i * PAGE_H}px;"><span>Quebra aproximada • Pág. ${i + 1}</span></div>`;
+
+      if (attEl) {
+        const beforeH = Math.max(1, attEl.offsetTop);
+        const afterH = Math.max(1, rawH - attEl.offsetTop);
+        const beforePages = Math.max(1, Math.ceil((beforeH - 6) / PAGE_H));
+        const afterPages = Math.max(1, Math.ceil((afterH - 6) / PAGE_H));
+        pages = beforePages + afterPages;
+        for (let i = 1; i < beforePages; i++) {
+          html += `<div class="page-guide-line" style="top:${i * PAGE_H}px;"><span>Quebra aproximada • Pág. ${i + 1}</span></div>`;
+        }
+        for (let j = 1; j < afterPages; j++) {
+          html += `<div class="page-guide-line" style="top:${attEl.offsetTop + j * PAGE_H}px;"><span>Quebra aproximada • Pág. ${beforePages + j + 1}</span></div>`;
+        }
+      } else {
+        for (let i = 1; i < pages; i++) {
+          html += `<div class="page-guide-line" style="top:${i * PAGE_H}px;"><span>Quebra aproximada • Pág. ${i + 1}</span></div>`;
+        }
       }
-      guideLayer.innerHTML = html;
+
+      if (badge) badge.textContent = `${pages} ${pages === 1 ? 'pág.' : 'págs.'} A4`;
+      if (guideLayer) guideLayer.innerHTML = html;
+    } else if (badge) {
+      badge.textContent = '—';
     }
 
     sheet.style.transformOrigin = 'top left';
@@ -4851,6 +5505,8 @@
     const dot = document.getElementById('previewThemeDot');
     const nameEl = document.getElementById('previewThemeName');
 
+    syncAttendanceControls();
+
     if (c) {
       const p = getPortfolio(c.portfolioId);
       dot.style.background = normalizeHex(p.primary, '#0A192F');
@@ -4865,7 +5521,6 @@
 
     renderCircularIntoElement(sheet, c, true);
     requestAnimationFrame(updatePageGuides);
-    // Recalculate after any image loads
     sheet.querySelectorAll('img').forEach(img => {
       if (!img.complete) img.addEventListener('load', updatePageGuides, { once: true });
     });
@@ -5212,7 +5867,7 @@
           ` : `
             <label class="upload-zone">
               ${iconSvg('image', 'icon icon-lg')}
-              <p>Clique para enviar uma imagem</p>
+              <p>Clique ou arraste uma imagem aqui</p>
               <span>PNG, JPG ou SVG • Salva otimizada localmente</span>
               <input type="file" data-bimg hidden accept="image/png,image/jpeg,image/svg+xml,.png,.jpg,.jpeg,.svg">
             </label>
@@ -5338,6 +5993,7 @@
     }
 
     const p = getPortfolio(c.portfolioId);
+    const att = getAttendanceConfig(c);
     container.style.setProperty('--ed-p', normalizeHex(p.primary, '#003B71'));
     container.style.setProperty('--ed-s', normalizeHex(p.secondary, '#0A2240'));
     container.style.setProperty('--ed-a', normalizeHex(p.accent, '#0085CA'));
@@ -5392,11 +6048,40 @@
               <label for="edCode">Código <small>(opcional)</small></label>
               <input type="text" class="input" id="edCode" data-mf="code" value="${esc(c.code || '')}" placeholder="Ex.: CIR-2026-001">
             </div>
-            <div class="field col-span-2">
+            <div class="field">
               <label for="edArea">Área responsável</label>
               <input type="text" class="input" id="edArea" data-mf="area" value="${esc(c.area || '')}" placeholder="Ex.: Treinamento e Desenvolvimento">
             </div>
+            <div class="field">
+              <label for="edResponsible">Responsável</label>
+              <input type="text" class="input" id="edResponsible" data-mf="responsible" value="${esc(c.responsible ?? state.settings.responsible ?? '')}" placeholder="Nome / cargo">
+            </div>
           </div>
+
+          <label class="check-line">
+            <input type="checkbox" id="edShowSignature" data-mcheck="showSignature" ${c.showSignature ? 'checked' : ''}>
+            Exibir quadro individual de ciência e assinatura acima do rodapé
+          </label>
+
+          <div class="editor-attendance-box">
+            <label class="check-line" style="font-weight:600;color:var(--text-primary);">
+              <input type="checkbox" id="edShowAttendance" ${att.enabled ? 'checked' : ''}>
+              Incluir Lista de Presença para impressão (Nome, CPF, Matrícula US, Turno, Assinatura)
+            </label>
+            <div class="editor-attendance-sub" id="edAttendanceSub" style="display:${att.enabled ? 'flex' : 'none'};">
+              <label style="font-size:11.5px;color:var(--text-secondary);display:inline-flex;align-items:center;gap:6px;">
+                Linhas:
+                <select id="edAttendanceRows">
+                  ${VALID_ATTENDANCE_ROWS.map(n => `<option value="${n}" ${att.rows === n ? 'selected' : ''}>${n} linhas</option>`).join('')}
+                </select>
+              </label>
+              <label class="check-line" style="font-size:11.5px;">
+                <input type="checkbox" id="edAttendanceBreak" ${att.pageBreak ? 'checked' : ''}>
+                Iniciar em nova página A4
+              </label>
+            </div>
+          </div>
+
           <div class="theme-swatches-bar">
             <div style="display:flex;align-items:center;gap:8px;min-width:0;">
               <div class="swatches">
@@ -5454,6 +6139,9 @@
               <div class="block-body">
                 ${renderBlockBodyFields(b)}
               </div>
+            </div>
+            <div class="block-insert-gap">
+              <button type="button" data-insert-at="${idx + 1}" title="Inserir nova seção nesta posição">+ Inserir aqui</button>
             </div>
           `;
         }).join('')}
@@ -5538,6 +6226,10 @@
       area: state.settings.area || '',
       responsible: state.settings.responsible || '',
       density: 'normal',
+      showSignature: false,
+      showAttendance: ui.defaultShowAttendance,
+      attendanceRows: ui.defaultAttendanceRows,
+      attendancePageBreak: ui.defaultAttendancePageBreak,
       createdAt: now,
       updatedAt: now,
       blocks,
@@ -5639,7 +6331,6 @@
     const now = new Date().toISOString();
     if (!Array.isArray(c.versions)) c.versions = [];
 
-    // Ensure previous state is backed up if its version label isn't in history yet
     if (c.version && !c.versions.some(v => v.version === c.version)) {
       c.versions.push(snapshotOf(c, c.version, 'Backup automático antes de nova versão', c.updatedAt || now));
     }
@@ -6035,14 +6726,14 @@
               <span style="background:${acc};color:${contrastInk(acc)};font-size:10px;padding:2px 8px;border-radius:99px;">v1.0</span>
             </div>
             <div class="mini-theme-body" style="border-top:2px solid ${acc};background:${hexToRgba(pri, 0.05)};">
-              <span style="color:${sec};font-weight:700;">Cabeçalho de tabela e cards adaptados</span>
+              <span style="color:${sec};font-weight:700;">Cabeçalho de tabela, lista de presença e cards adaptados</span>
               <span style="color:${pri};font-weight:700;">Destaque automático</span>
             </div>
           </div>
         </div>
 
         <div class="field">
-          <label>Logo da carteira <small>PNG, JPG ou SVG • Carregada automaticamente ao selecionar</small></label>
+          <label>Logo da carteira <small>PNG, JPG ou SVG • Arraste aqui ou selecione • Carregada automaticamente</small></label>
           <div class="logo-preview-box" id="pfLogoBox">
             ${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)}">` : `<span style="font-size:12px;color:var(--text-faint);">Nenhuma logo enviada (exibirá "${esc(p.name)}")</span>`}
           </div>
@@ -6083,7 +6774,7 @@
             <span style="background:${na};color:${contrastInk(na)};font-size:10px;padding:2px 8px;border-radius:99px;">v1.0</span>
           </div>
           <div class="mini-theme-body" style="border-top:2px solid ${na};background:${hexToRgba(np, 0.05)};">
-            <span style="color:${ns};font-weight:700;">Cabeçalho de tabela e cards adaptados</span>
+            <span style="color:${ns};font-weight:700;">Cabeçalho de tabela, lista de presença e cards adaptados</span>
             <span style="color:${np};font-weight:700;">Destaque automático</span>
           </div>
         `;
@@ -6125,9 +6816,7 @@
       });
     });
 
-    document.getElementById('pfLogoInput').addEventListener('change', async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+    const handlePortfolioLogoFile = async file => {
       try {
         p.logo = await readImageFile(file, 540, 0.9);
         persistNow();
@@ -6137,8 +6826,13 @@
       } catch (err) {
         toast(err.message, 'error');
       }
+    };
+    document.getElementById('pfLogoInput').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (file) handlePortfolioLogoFile(file);
       e.target.value = '';
     });
+    bindLogoDrop(document.getElementById('pfLogoBox'), handlePortfolioLogoFile);
 
     document.getElementById('btnRemovePfLogo')?.addEventListener('click', () => {
       p.logo = '';
@@ -6263,7 +6957,6 @@
               activeCircularId: data.circulars[0]?.id || null
             };
           } else {
-            // Merge without overwriting unique items silently
             if (data.settings) state.settings = Object.assign({}, state.settings, data.settings);
             const pMap = new Map(state.portfolios.map(p => [p.id, p]));
             data.portfolios.forEach(p => { if (!pMap.has(p.id)) pMap.set(p.id, p); });
@@ -6333,13 +7026,11 @@
   function bindEditorEvents() {
     const editor = document.getElementById('editorScroll');
 
-    // Text / range / select / number inputs (instant preview without re-rendering editor)
     editor.addEventListener('input', e => {
       const target = e.target;
       const c = getActiveCircular();
       if (!c) return;
 
-      // Circular metadata fields
       if (target.dataset.mf) {
         const key = target.dataset.mf;
         c[key] = target.value;
@@ -6358,7 +7049,6 @@
       const { block, card } = getBlockByEl(target);
       if (!block) return;
 
-      // Rich text editor
       if (target.dataset.brich) {
         block[target.dataset.brich] = sanitizeHtml(target.innerHTML);
         touchCircular(c);
@@ -6366,7 +7056,6 @@
         return;
       }
 
-      // Simple block field
       if (target.dataset.bf) {
         const f = target.dataset.bf;
         block[f] = target.value;
@@ -6391,7 +7080,6 @@
         return;
       }
 
-      // Table column headers
       if (target.dataset.tcol !== undefined) {
         const ci = Number(target.dataset.tcol);
         block.columns[ci] = target.value;
@@ -6400,7 +7088,6 @@
         return;
       }
 
-      // Table body cells
       if (target.dataset.trow !== undefined) {
         const ri = Number(target.dataset.trow);
         const ci = Number(target.dataset.tcell);
@@ -6411,7 +7098,6 @@
         return;
       }
 
-      // Sub-array fields
       if (target.dataset.arr && target.dataset.if) {
         const arr = block[target.dataset.arr];
         const idx = Number(target.dataset.idx);
@@ -6423,11 +7109,30 @@
       }
     });
 
-    // Change events (selects that restructure editor UI, checkboxes, file inputs)
     editor.addEventListener('change', async e => {
       const target = e.target;
       const c = getActiveCircular();
       if (!c) return;
+
+      if (target.id === 'edShowAttendance') {
+        updateAttendanceSetting({ enabled: target.checked });
+        return;
+      }
+      if (target.id === 'edAttendanceRows') {
+        updateAttendanceSetting({ rows: Number(target.value) });
+        return;
+      }
+      if (target.id === 'edAttendanceBreak') {
+        updateAttendanceSetting({ pageBreak: target.checked });
+        return;
+      }
+
+      if (target.dataset.mcheck) {
+        c[target.dataset.mcheck] = target.checked;
+        touchCircular(c);
+        renderPreview();
+        return;
+      }
 
       if (target.dataset.mf === 'portfolioId') {
         c.portfolioId = target.value;
@@ -6485,12 +7190,19 @@
       }
     });
 
-    // Preserve selection on rich-text toolbar click
     editor.addEventListener('mousedown', e => {
       if (e.target.closest('.rich-btn')) e.preventDefault();
+      const handle = e.target.closest('.drag-handle');
+      if (handle) {
+        const card = handle.closest('.block-card');
+        if (card) card.setAttribute('draggable', 'true');
+      }
     });
 
-    // Click delegation inside editor
+    editor.addEventListener('mouseup', () => {
+      editor.querySelectorAll('.block-card[draggable="true"]').forEach(c => c.setAttribute('draggable', 'false'));
+    });
+
     editor.addEventListener('click', e => {
       if (e.target.closest('#btnToggleMetaCard') || e.target.closest('#btnToggleMetaChev')) {
         ui.metaCollapsed = !ui.metaCollapsed;
@@ -6503,6 +7215,12 @@
 
       if (e.target.closest('#btnEditCurrentPortfolio')) {
         openPortfoliosModal(getActiveCircular()?.portfolioId);
+        return;
+      }
+
+      const insertBtn = e.target.closest('[data-insert-at]');
+      if (insertBtn) {
+        openBlockPicker(Number(insertBtn.dataset.insertAt));
         return;
       }
 
@@ -6521,7 +7239,6 @@
         return;
       }
 
-      // Rich-text toolbar commands
       const richBtn = e.target.closest('.rich-btn');
       if (richBtn) {
         const { c, block, card } = getBlockByEl(richBtn);
@@ -6555,7 +7272,6 @@
         return;
       }
 
-      // Block pill/icon setters
       const setBtn = e.target.closest('[data-bset]');
       if (setBtn) {
         const { c, block } = getBlockByEl(setBtn);
@@ -6567,7 +7283,6 @@
         return;
       }
 
-      // Block header actions
       const bactBtn = e.target.closest('[data-bact]');
       if (bactBtn) {
         const { c, block, index } = getBlockByEl(bactBtn);
@@ -6606,7 +7321,6 @@
         return;
       }
 
-      // Dynamic table actions
       const tactBtn = e.target.closest('[data-tact]');
       if (tactBtn) {
         const { c, block } = getBlockByEl(tactBtn);
@@ -6634,7 +7348,6 @@
         return;
       }
 
-      // Repeater array item actions
       const iactBtn = e.target.closest('[data-iact]');
       if (iactBtn) {
         const { c, block } = getBlockByEl(iactBtn);
@@ -6660,19 +7373,7 @@
       }
     });
 
-    // Drag and Drop Reordering (handle-initiated so text selection always works cleanly)
-    editor.addEventListener('mousedown', e => {
-      const handle = e.target.closest('.drag-handle');
-      if (handle) {
-        const card = handle.closest('.block-card');
-        if (card) card.setAttribute('draggable', 'true');
-      }
-    });
-
-    editor.addEventListener('mouseup', () => {
-      editor.querySelectorAll('.block-card[draggable="true"]').forEach(c => c.setAttribute('draggable', 'false'));
-    });
-
+    // Drag and Drop Reordering & Image Dropzones
     editor.addEventListener('dragstart', e => {
       const card = e.target.closest('.block-card');
       if (!card || card.getAttribute('draggable') !== 'true') {
@@ -6686,40 +7387,72 @@
     });
 
     editor.addEventListener('dragover', e => {
-      if (!ui.dragBlockId) return;
-      const card = e.target.closest('.block-card');
-      if (!card || card.dataset.blockId === ui.dragBlockId) return;
-      e.preventDefault();
-      editor.querySelectorAll('.drag-over-top, .drag-over-bottom').forEach(el => {
-        el.classList.remove('drag-over-top', 'drag-over-bottom');
-      });
-      const rect = card.getBoundingClientRect();
-      const before = e.clientY < rect.top + rect.height / 2;
-      card.classList.add(before ? 'drag-over-top' : 'drag-over-bottom');
+      if (ui.dragBlockId) {
+        const card = e.target.closest('.block-card');
+        if (!card || card.dataset.blockId === ui.dragBlockId) return;
+        e.preventDefault();
+        editor.querySelectorAll('.drag-over-top, .drag-over-bottom').forEach(el => {
+          el.classList.remove('drag-over-top', 'drag-over-bottom');
+        });
+        const rect = card.getBoundingClientRect();
+        const before = e.clientY < rect.top + rect.height / 2;
+        card.classList.add(before ? 'drag-over-top' : 'drag-over-bottom');
+        return;
+      }
+      const zone = e.target.closest('.upload-zone');
+      if (zone) {
+        e.preventDefault();
+        zone.classList.add('dragover');
+      }
     });
 
-    editor.addEventListener('drop', e => {
-      if (!ui.dragBlockId) return;
-      const card = e.target.closest('.block-card');
-      if (!card || card.dataset.blockId === ui.dragBlockId) return;
+    editor.addEventListener('dragleave', e => {
+      const zone = e.target.closest('.upload-zone');
+      if (zone && !zone.contains(e.relatedTarget)) zone.classList.remove('dragover');
+    });
+
+    editor.addEventListener('drop', async e => {
+      if (ui.dragBlockId) {
+        const card = e.target.closest('.block-card');
+        if (!card || card.dataset.blockId === ui.dragBlockId) return;
+        e.preventDefault();
+        const c = getActiveCircular();
+        if (!c) return;
+        const fromIdx = c.blocks.findIndex(b => b.id === ui.dragBlockId);
+        const toIdxRaw = c.blocks.findIndex(b => b.id === card.dataset.blockId);
+        if (fromIdx < 0 || toIdxRaw < 0) return;
+
+        const rect = card.getBoundingClientRect();
+        const before = e.clientY < rect.top + rect.height / 2;
+        const [moved] = c.blocks.splice(fromIdx, 1);
+        let insertAt = c.blocks.findIndex(b => b.id === card.dataset.blockId);
+        if (!before) insertAt += 1;
+        c.blocks.splice(insertAt, 0, moved);
+
+        ui.dragBlockId = null;
+        touchCircular(c);
+        renderEditor();
+        renderPreview();
+        return;
+      }
+
+      const zone = e.target.closest('.upload-zone');
+      if (!zone) return;
       e.preventDefault();
-      const c = getActiveCircular();
-      if (!c) return;
-      const fromIdx = c.blocks.findIndex(b => b.id === ui.dragBlockId);
-      const toIdxRaw = c.blocks.findIndex(b => b.id === card.dataset.blockId);
-      if (fromIdx < 0 || toIdxRaw < 0) return;
-
-      const rect = card.getBoundingClientRect();
-      const before = e.clientY < rect.top + rect.height / 2;
-      const [moved] = c.blocks.splice(fromIdx, 1);
-      let insertAt = c.blocks.findIndex(b => b.id === card.dataset.blockId);
-      if (!before) insertAt += 1;
-      c.blocks.splice(insertAt, 0, moved);
-
-      ui.dragBlockId = null;
-      touchCircular(c);
-      renderEditor();
-      renderPreview();
+      zone.classList.remove('dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      const { c, block } = getBlockByEl(zone);
+      if (!c || !block) return;
+      try {
+        block.src = await readImageFile(file, 1180, 0.84);
+        touchCircular(c, true);
+        renderEditor();
+        renderPreview();
+        toast('Imagem inserida e salva localmente.', 'success');
+      } catch (err) {
+        toast(err.message, 'error');
+      }
     });
 
     editor.addEventListener('dragend', () => {
@@ -6729,24 +7462,110 @@
         el.classList.remove('is-dragging', 'drag-over-top', 'drag-over-bottom');
       });
     });
+
+    // Clean HTML paste inside rich-text editors
+    editor.addEventListener('paste', e => {
+      const area = e.target.closest('.rich-editor');
+      if (!area) return;
+      e.preventDefault();
+      const html = e.clipboardData?.getData('text/html');
+      const plain = e.clipboardData?.getData('text/plain') || '';
+      if (html) {
+        document.execCommand('insertHTML', false, sanitizeHtml(html));
+      } else {
+        document.execCommand('insertText', false, plain);
+      }
+      const { c, block } = getBlockByEl(area);
+      if (c && block && area.dataset.brich) {
+        block[area.dataset.brich] = sanitizeHtml(area.innerHTML);
+        touchCircular(c);
+        renderPreview();
+      }
+    });
+
+    // Sync hover highlight from editor block card to live A4 preview
+    editor.addEventListener('pointerover', e => {
+      const card = e.target.closest('.block-card');
+      const id = card?.dataset.blockId;
+      document.querySelectorAll('#previewSheet .preview-block-slot.is-linked').forEach(el => {
+        if (el.dataset.previewBlockId !== id) el.classList.remove('is-linked');
+      });
+      if (id) {
+        document.querySelector(`#previewSheet .preview-block-slot[data-preview-block-id="${CSS.escape(id)}"]`)?.classList.add('is-linked');
+      }
+    });
+
+    editor.addEventListener('pointerleave', () => {
+      document.querySelectorAll('#previewSheet .preview-block-slot.is-linked').forEach(el => el.classList.remove('is-linked'));
+    });
   }
 
-  // ================= PANE RESIZERS =================
+  // ================= LOGO DROP, FOCUS JUMP & PANE RESIZERS =================
+  function bindLogoDrop(boxEl, onFile) {
+    if (!boxEl || boxEl.dataset.dropBound) return;
+    boxEl.dataset.dropBound = '1';
+    boxEl.addEventListener('dragover', e => {
+      e.preventDefault();
+      boxEl.classList.add('dragover');
+    });
+    boxEl.addEventListener('dragleave', e => {
+      if (!boxEl.contains(e.relatedTarget)) boxEl.classList.remove('dragover');
+    });
+    boxEl.addEventListener('drop', e => {
+      e.preventDefault();
+      boxEl.classList.remove('dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (file) onFile(file);
+    });
+  }
+
+  function focusEditorBlock(blockId) {
+    const c = getActiveCircular();
+    if (!c) return;
+    const block = (c.blocks || []).find(b => b.id === blockId);
+    if (!block) return;
+    const ws = document.getElementById('workspace');
+    if (ws.classList.contains('preview-fullscreen')) {
+      ws.classList.remove('preview-fullscreen');
+      requestAnimationFrame(fitPreviewZoom);
+    }
+    if (block.collapsed) {
+      block.collapsed = false;
+      persistNow(true);
+      renderEditor();
+    }
+    setMobilePane('editor');
+    const card = document.querySelector(`.block-card[data-block-id="${CSS.escape(blockId)}"]`);
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.remove('flash-focus');
+      void card.offsetWidth;
+      card.classList.add('flash-focus');
+    }
+  }
+
   function setupResizer(resizerId, cssVar, paneSelector, minW, maxW) {
     const resizer = document.getElementById(resizerId);
     if (!resizer) return;
+    const saved = loadLayoutPrefs();
+    if (typeof saved[cssVar] === 'number') {
+      const clamped = Math.max(minW, Math.min(maxW, saved[cssVar]));
+      document.documentElement.style.setProperty(cssVar, `${Math.round(clamped)}px`);
+    }
+
     resizer.addEventListener('mousedown', e => {
       e.preventDefault();
       const pane = document.querySelector(paneSelector);
       const startX = e.clientX;
       const startW = pane.getBoundingClientRect().width;
+      let lastW = startW;
       resizer.classList.add('dragging');
       document.body.style.cursor = 'col-resize';
       document.body.style.userSelect = 'none';
 
       const onMove = ev => {
-        const next = Math.max(minW, Math.min(maxW, startW + (ev.clientX - startX)));
-        document.documentElement.style.setProperty(cssVar, `${Math.round(next)}px`);
+        lastW = Math.max(minW, Math.min(maxW, startW + (ev.clientX - startX)));
+        document.documentElement.style.setProperty(cssVar, `${Math.round(lastW)}px`);
         if (ui.autoFit) fitPreviewZoom();
       };
       const onUp = () => {
@@ -6755,6 +7574,7 @@
         document.body.style.userSelect = '';
         window.removeEventListener('mousemove', onMove);
         window.removeEventListener('mouseup', onUp);
+        saveLayoutPrefs({ [cssVar]: Math.round(lastW) });
       };
       window.addEventListener('mousemove', onMove);
       window.addEventListener('mouseup', onUp);
@@ -6779,18 +7599,18 @@
 
     let restored = false;
     const mql = window.matchMedia ? window.matchMedia('print') : null;
+    const onMqlChange = ev => { if (!ev.matches) restore(); };
     const restore = () => {
       if (restored) return;
       restored = true;
       document.title = prevTitle;
       sheet.style.transform = prevTransform;
       updatePageGuides();
-      if (mql && onMqlChange) {
+      if (mql) {
         if (mql.removeEventListener) mql.removeEventListener('change', onMqlChange);
         else if (mql.removeListener) mql.removeListener(onMqlChange);
       }
     };
-    const onMqlChange = ev => { if (!ev.matches) restore(); };
     if (mql) {
       if (mql.addEventListener) mql.addEventListener('change', onMqlChange);
       else if (mql.addListener) mql.addListener(onMqlChange);
@@ -6801,7 +7621,6 @@
 
   // ================= GLOBAL WIRING =================
   function bindGlobalEvents() {
-    // Topbar
     document.getElementById('btnToggleLibrary').addEventListener('click', () => {
       const ws = document.getElementById('workspace');
       ws.classList.remove('preview-fullscreen');
@@ -6866,7 +7685,18 @@
       if (card) selectCircular(card.dataset.circularId, true);
     });
 
-    // Preview toolbar controls
+    // Preview toolbar: Attendance list controls (synced with editor card)
+    document.getElementById('chkShowAttendance').addEventListener('change', e => {
+      updateAttendanceSetting({ enabled: e.target.checked });
+    });
+    document.getElementById('selAttendanceRows').addEventListener('change', e => {
+      updateAttendanceSetting({ rows: Number(e.target.value) });
+    });
+    document.getElementById('chkAttendanceBreak').addEventListener('change', e => {
+      updateAttendanceSetting({ pageBreak: e.target.checked });
+    });
+
+    // Preview toolbar: Density, Zoom, Fullscreen
     document.getElementById('densityControl').addEventListener('click', e => {
       const btn = e.target.closest('button[data-density]');
       const c = getActiveCircular();
@@ -6883,6 +7713,29 @@
       requestAnimationFrame(fitPreviewZoom);
     });
 
+    // Click-to-edit navigation from live A4 preview
+    document.getElementById('previewSheet').addEventListener('click', e => {
+      const slot = e.target.closest('.preview-block-slot');
+      if (slot && slot.dataset.previewBlockId) {
+        focusEditorBlock(slot.dataset.previewBlockId);
+        return;
+      }
+      if (e.target.closest('.doc-hero') || e.target.closest('.doc-meta-strip')) {
+        const ws = document.getElementById('workspace');
+        if (ws.classList.contains('preview-fullscreen')) {
+          ws.classList.remove('preview-fullscreen');
+          requestAnimationFrame(fitPreviewZoom);
+        }
+        if (ui.metaCollapsed) {
+          ui.metaCollapsed = false;
+          renderEditor();
+        }
+        setMobilePane('editor');
+        document.getElementById('metaCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('edTitle')?.focus();
+      }
+    });
+
     // Modal close buttons & backdrop clicks
     document.querySelectorAll('[data-close-modal]').forEach(btn => {
       btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
@@ -6891,7 +7744,7 @@
       bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); });
     });
 
-    // Block picker tile selection
+    // Block picker selection
     document.getElementById('blockPickerBody').addEventListener('click', e => {
       const tile = e.target.closest('[data-pick-block]');
       if (tile) addBlockToActive(tile.dataset.pickBlock);
@@ -6931,10 +7784,8 @@
 
     document.getElementById('btnConfirmSaveTemplate').addEventListener('click', saveCurrentAsTemplate);
 
-    // Settings logo actions
-    document.getElementById('cfgLogoInput').addEventListener('change', async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+    // Settings logo actions (click + drag-and-drop)
+    const handleInstLogoFile = async file => {
       try {
         tempInstLogo = await readImageFile(file, 540, 0.9);
         renderSettingsLogoPreview();
@@ -6942,8 +7793,14 @@
       } catch (err) {
         toast(err.message, 'error');
       }
+    };
+    document.getElementById('cfgLogoInput').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (file) handleInstLogoFile(file);
       e.target.value = '';
     });
+    bindLogoDrop(document.getElementById('cfgLogoPreview'), handleInstLogoFile);
+
     document.getElementById('btnRestoreDefaultInstLogo').addEventListener('click', () => {
       tempInstLogo = DEFAULT_INST_LOGO;
       renderSettingsLogoPreview();
